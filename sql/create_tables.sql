@@ -10,7 +10,7 @@ CREATE TABLE Professor (
     sex CHAR(1),
     title VARCHAR(50),
     salary DECIMAL(10,2)
-)
+);
 
 CREATE TABLE ProfessorDegree (
     ssn CHAR(9), 
@@ -19,7 +19,7 @@ CREATE TABLE ProfessorDegree (
     PRIMARY KEY(ssn, degree),
     FOREIGN Key(ssn) REFERENCES Professor(ssn)
 
-)
+);
 
 CREATE TABLE Department (
     dept_no INT PRIMARY KEY,
@@ -29,7 +29,7 @@ CREATE TABLE Department (
 
     chair_ssn CHAR(9),
     FOREIGN KEY(chair_ssn) REFERENCES Professor(ssn)
-)
+);
 
 CREATE TABLE Course (
     course_no VARCHAR(10) PRIMARY KEY,
@@ -39,7 +39,7 @@ CREATE TABLE Course (
 
     dept_no INT,
     FOREIGN KEY(dept_no) REFERENCES Department(dept_no)
-)
+);
 CREATE TABLE Prerequisite (
     course_no VARCHAR(10),
     prereq_course_no VARCHAR(10),
@@ -48,7 +48,7 @@ CREATE TABLE Prerequisite (
 
     FOREIGN KEY(course_no) REFERENCES COURSE(course_no),
     FOREIGN KEY(prereq_course_no) REFERENCES COURSE(course_no)
-)
+);
 
 CREATE TABLE Section (
     course_no VARCHAR(10),
@@ -63,7 +63,7 @@ CREATE TABLE Section (
     PRIMARY KEY(course_no, section_no),
     FOREIGN KEY(course_no) REFERENCES Course(course_no),
     FOREIGN KEY(professor_ssn) REFERENCES Professor(ssn)
-)
+);
 CREATE TABLE Student (
     CWID INT PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
@@ -73,7 +73,7 @@ CREATE TABLE Student (
     major_dept_no INT,
 
     FOREIGN KEY(major_dept_no) REFERENCES Department(dept_no)
-)
+);
 CREATE TABLE StudentMinor (
     CWID INT,
     dept_no INT,
@@ -81,7 +81,7 @@ CREATE TABLE StudentMinor (
     PRIMARY KEY(CWID, dept_no),
     FOREIGN Key(CWID) REFERENCES Student(CWID),
     FOREIGN Key(dept_no) REFERENCES Department(dept_no)
-)
+);
 CREATE TABLE Enrollment (
     CWID INT,
     course_no VARCHAR(20),
@@ -91,4 +91,4 @@ CREATE TABLE Enrollment (
     PRIMARY Key(CWID, course_no, section_no),
     FOREIGN KEY(CWID) REFERENCES Student(CWID),
     FOREIGN KEY(course_no, section_no) REFERENCES Section(course_no, section_no)
-)
+);
