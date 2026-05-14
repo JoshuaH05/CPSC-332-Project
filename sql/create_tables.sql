@@ -46,8 +46,8 @@ CREATE TABLE Prerequisite (
 
     PRIMARY KEY(course_no, prereq_course_no),
 
-    FOREIGN KEY(course_no) REFERENCES COURSE(course_no),
-    FOREIGN KEY(prereq_course_no) REFERENCES COURSE(course_no)
+    FOREIGN KEY(course_no) REFERENCES Course(course_no),
+    FOREIGN KEY(prereq_course_no) REFERENCES Course(course_no)
 );
 
 CREATE TABLE Section (
@@ -82,13 +82,14 @@ CREATE TABLE StudentMinor (
     FOREIGN Key(CWID) REFERENCES Student(CWID),
     FOREIGN Key(dept_no) REFERENCES Department(dept_no)
 );
+
 CREATE TABLE Enrollment (
     CWID INT,
-    course_no VARCHAR(20),
+    course_no VARCHAR(10),
     section_no INT,
     grade VARCHAR(2),
 
-    PRIMARY Key(CWID, course_no, section_no),
+    PRIMARY KEY(CWID, course_no, section_no),
     FOREIGN KEY(CWID) REFERENCES Student(CWID),
     FOREIGN KEY(course_no, section_no) REFERENCES Section(course_no, section_no)
 );
